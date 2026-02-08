@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video IA Shopee</title>
+
+<style>
+:root {
+  --roxo: #8b5cf6;
+  --roxo-escuro: #6d28d9;
+  --fundo: #0b0b0f;
+  --card: #13131a;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--fundo);
+  color: #fff;
+}
+
+/* TOPBAR */
+.topbar {
+  height: 55px;
+  background: #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 15px;
+  border-bottom: 1px solid #2a2a3a;
+}
+
+.menu-btn {
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--roxo);
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  right: -260px;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  background: #101018;
+  padding: 20px;
+  transition: 0.3s;
+  border-left: 1px solid #2a2a3a;
+}
+
+.sidebar.open {
+  right: 0;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 10px;
+  background: var(--card);
+  border: 1px solid #2a2a3a;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: var(--roxo);
+}
+
+/* CONTENT */
+.content {
+  padding: 20px;
+}
+
+.section {
+  background: var(--card);
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #2a2a3a;
+}
+
+textarea, input {
+  width: 100%;
+  margin-top: 10px;
+  margin-bottom: 15px;
+  background: var(--fundo);
+  border: 1px solid #2a2a3a;
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+button.main {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--roxo), var(--roxo-escuro));
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- APP -->
+<div class="topbar">
+  <h3 style="color:var(--roxo)">Video IA</h3>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</div>
+
+<div class="sidebar" id="sidebar">
+  <button onclick="openPage('prompt')">Criar prompt</button>
+  <button onclick="openPage('video')">Criar vídeo</button>
+</div>
+
+<div class="content">
+
+<!-- CRIAR PROMPT -->
+<div id="prompt" class="section">
+  <h2>Criar prompt automático</h2>
+
+  <textarea id="desc" placeholder="Descreva como você quer o vídeo..."></textarea>
+
+  <input type="file" accept="image/*">
+
+  <button class="main" onclick="gerarPrompt()">Gerar Prompt</button>
+
+  <textarea id="resultado" placeholder="Prompt gerado aparecerá aqui..."></textarea>
+</div>
+
+<!-- CRIAR VIDEO -->
+<div id="video" class="section hidden">
+  <h2>Criar vídeo</h2>
+
+  <textarea placeholder="Cole o prompt aqui para gerar o vídeo"></textarea>
+
+  <button class="main">Gerar Vídeo</button>
+</div>
+
+</div>
+
+<script>
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+function openPage(page) {
+  document.getElementById("prompt").classList.add("hidden");
+  document.getElementById("video").classList.add("hidden");
+  document.getElementById(page).classList.remove("hidden");
+  toggleMenu();
+}
+
+function gerarPrompt() {
+  const texto = document.getElementById("desc").value;
+
+  const promptFinal = `
+Create a vertical commercial video for Shopee.
+Style: professional, modern, purple accents.
+Description: ${texto}
+Include product close-ups, smooth transitions,
+Brazilian presentation, subtitles in Portuguese,
+commercial lighting, engaging and persuasive.
+Duration: 15–30 seconds.
+`;
+
+  document.getElementById("resultado").value = promptFinal.trim();
+}
+</script>
+
+</body>
+</html>
